@@ -1,0 +1,18 @@
+# Build output
+*.o
+moc_*
+qrc_*.cpp
+ui_*.h
+.qmake.stash
+*.pro.user
+Qt_UI/MainMenu/Makefile
+Qt_UI/MainMenu/MainMenu
+/client
+/server
+Communication/test_server
+Communication/test_client
+Code/mainTest
+Code/testClassic
+Code/testHorde
+Code/testDark
+build*/

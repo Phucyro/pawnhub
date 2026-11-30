@@ -1,110 +1,58 @@
 ![PawnHub](Qt_UI/MainMenu/pawnhub_banner_original-size.png)
-> Jeu d'Échecs en Réseau Local
 
-Ce projet a pour but de développer un jeu d'échecs en réseau.
-Le client existe sous deux formes; une GUI Qt et une GUI ncurses.
+# PawnHub
 
-## Installation
+LAN multiplayer chess in C++: one server, a Qt client and an ncurses client.
 
-Utilisez la fonction clone de git:
+## What it does
 
-```git clone https://gitlab.com/INFOF209-1819/groupe2.git```
+- Chess over a local network: a server accepts clients over TCP (port 9797) and runs the games.
+- Two clients: a Qt GUI (`Qt_UI/MainMenu`, mouse and keyboard) and an ncurses terminal client (moves typed in algebraic notation, e.g. `a2a4`).
+- Turn-based and real-time modes, in classic chess and the Alice, Dark and Horde variants.
+- User accounts (register and log in), friend list, chat, and per-player statistics with an ELO rating.
+- Persistence is flat text files: one file per user in `Database/`, read and written by the server.
+- Unit tests for the game logic in `Code/Tests` (CppUnit).
 
-La version courante sera dans la branche master.
+## Stack
 
-## Compilation
+- C++17, compiled with g++ (`-Wall -Wextra -Weffc++` and friends)
+- POSIX sockets and `std::thread` / pthread for the server and the clients
+- Qt 5.9 (Widgets, qmake) for the GUI client
+- ncurses 6.1 for the terminal client
+- GNU Make; CppUnit for the logic tests
 
-La compilation requiert g++ par défaut.
+## Run
 
-Le Makefile du dossier principal permet de compiler le serveur et le client utilisant ncurses.
+Build the server and the ncurses client from the repository root:
 
-Compiler les deux ensemble, ainsi que supprimer les fichiers intermédiaires, peut être effectué à l'aide de la commande:
+```sh
+make            # builds ./server and ./client, then removes the .o files
+```
 
-`make`
+Start the server first; it prints the machine's hostname and then its log. It must run from the repository root so it finds `Database/`:
 
-Compiler les deux ensembles, supprimer les fichiers intermédiaires, et exécuter le serveur prend la commande suivante:
+```sh
+./server
+```
 
-`make run`
+Then start a client on any machine on the same LAN. It asks for the server's hostname, then offers login or registration.
 
-Supprimer les dossiers intermédiaires peut être effectué à l'aide de la commande:
+ncurses client:
 
-`make clean`
+```sh
+./client
+```
 
-Supprimer les dossiers intermédiaires ainsi que les fichiers exécutables suite à la compilation est effectué avec la commande:
+Qt client:
 
-`make deepclean`
+```sh
+cd Qt_UI/MainMenu
+qmake && make
+./MainMenu
+```
 
-### Compiler le serveur
+`make clean` removes object files, `make deepclean` also removes the `server` and `client` binaries.
 
-Utilisez le Makefile se trouvant dans le dossier principal:
+## Project context
 
-`make server`
-
-### Compiler le client - ncurses
-
-Utilisez le même Makefile que pour le serveur, se trouvant dans le dossier principal:
-
-`make client`
-
-### Compiler le client - Qt
-
-Le fichier exécutable de cette version du client est généré par un Makefile généré automatiquement par QMake.
-
-Depuis le dossier Qt_UI/MainMenu, pour construire le fichier exécutable, effectuez:
-
-`qmake; make`
-
-## Exécution
-
-### Exécuter le serveur
-
-Le serveur s'exécute depuis le dossier principal avec la commande:
-
-`./server`
-
-### Exécuter le client - ncurses
-
-Le client s'exécute depuis le dossier principal avec la commande:
-
-`./client`
-
-### Exécuter le client - Qt
-
-Le client s'exécute depuis le dossier Qt_UI/MainMenu avec la commande:
-
-`./MainMenu`
-
-## Utilisation
-
-### Serveur
-
-Le serveur affiche le nom d'hote de sa machine, et ensuite diverses informations d'exécution.
-
-Le programme ne prend pas d'options à l'exécution.
-
-### Client
-
-Le client requiert d'abord le nom d'hote de la machine du serveur, afin de se connecter.
-
-Il demande ensuite à l'utilisateur de se connecter ou de s'inscrire.
-
-Une fois connecté, un utilisateur peut effectuer plusieurs choix, dont celui de lancer une partie.
-
-#### GUI ncurses
-
-Ce programme ne prend comme entrées que les touches du clavier.
-
-En jeu, l'utilisateur demande le déplacement de ses pièces en indiquant la position de départ et la position de fin de mouvement d'une pièce, toutes deux sous la forme de [notation algebrique](https://fr.wikipedia.org/wiki/Notation_alg%C3%A9brique).
-
-Par exemple, "a2a4" déplacerait la pièce présente à la case a2 sur la case a4.
-
-#### GUI Qt
-
-Ce programme prend comme entrées la souris et le clavier.
-
-En jeu, l'utilisateur demande le déplacement de ses pièces en sélectionnant la case de départ et la case de fin de mouvement d'une pièce.
-
-## Dépendences
-
-- ncurses (v 6.1)
-- Qt (v 5.9)
+Group project for the course INFO-F-109 (Projet d'Informatique 2) at ULB, academic year 2018–2019, by a team of 7 students. The report (French) and the design diagrams are in `docs/`. The project is archived and not maintained.
